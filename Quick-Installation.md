@@ -1,0 +1,69 @@
+You can start your integration by simply running this software as it is.
+This page describes how to install and run it.
+
+Oracle java JDK 1.7.0_51 (or higher) is required to run this application.
+Verify the java installation, e.g.
+
+    java -version
+
+    java version "1.7.0_51"
+    Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
+    Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
+
+Create a new home and log directories for the application, e.g.
+
+    mkdir /data/taxii-log-adapter
+    mkdir /data/taxii-log-adapter/log
+
+The whole application is a single jar file, you can build it from the sources.
+Apache Maven 3.2.1 (or higher) is required to do so.
+
+    mvn clean verify
+    
+The application file name is taxii-log-adapter.jar
+Copy it to the home directory.
+
+    cp taxii-log-adapter.jar /data/taxii-log-adapter/
+
+Copy the config directory to the home directory.
+
+    cp -r config /data/taxii-log-adapter/
+
+Edit /data/taxii-log-adapter/config/application.yml
+
+    taxiiService:
+        pollEndpoint: https://taxii.cloudsec.sco.cisco.com/skym-taxii-ws/PollService/
+        username: <username>
+        password: <password>
+        feeds:
+            - <the collection name you have received with the credentials>
+            - <additional collection name if applicable>
+        statusFile: taxii-status.xml
+    
+    schedule:
+        cron: "0 0 * * * *"
+    
+    transform:
+        stylesheet: config/stix2json.xsl
+    
+    logging:
+        config: config/logback.xml
+
+Copy the shell script.
+
+    cp adapter.sh /data/taxii-log-adapter/
+    chmod +x /data/taxii-log-adapter/adapter.sh
+
+Test application.
+
+    /data/taxii-log-adapter/adapter.sh now
+
+Look into /data/taxii-log-adapter/log/std.out to see the application output and log messages.
+
+Start application, the application will keep running and polling the TAXII service.
+
+    /data/taxii-log-adapter/adapter.sh start
+
+Stop application.
+
+    /data/taxii-log-adapter/adapter.sh stop
