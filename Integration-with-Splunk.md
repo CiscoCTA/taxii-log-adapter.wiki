@@ -31,13 +31,13 @@ See <http://docs.splunk.com/Documentation/Splunk/latest/Data/Monitornetworkports
 
 Add the following TCP or UDP appender to your logback.xml file.
 
-    <appender name="TCP" class="com.sample.taxii.adapter.NetworkAppender">
+    <appender name="TCP" class="com.cisco.cta.taxii.adapter.NetworkAppender">
         <host>splunk-host</host>
         <port>9999</port>
         <protocol>TCP</protocol>
     </appender>
 
-    <appender name="UDP" class="com.sample.taxii.adapter.NetworkAppender">
+    <appender name="UDP" class="com.cisco.cta.taxii.adapter.NetworkAppender">
         <host>splunk-host</host>
         <port>8899</port>
         <protocol>UDP</protocol>
