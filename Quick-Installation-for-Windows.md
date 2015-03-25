@@ -1,0 +1,70 @@
+You can start your integration with the CTA TAXII service by simply running this software as it is.
+This page describes how to install and run it.
+
+Oracle java JDK 1.7.0_51 (or higher) is required to run this application.
+Verify the java installation, e.g.
+
+    java -version
+
+    java version "1.7.0_51"
+    Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
+    Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
+
+Example is for installation to directory C:\taxii\taxii-log-adapter
+
+Create a new home and log directories for the application
+
+    C:
+    mkdir \taxii\taxii-log-adapter\log
+
+The whole application is a single jar file, you can build it from the sources.
+Apache Maven 3.2.1 (or higher) is required to do so.
+
+    mvn clean verify
+
+The application file name is taxii-log-adapter.jar
+Copy it to the home directory.
+
+    cp taxii-log-adapter.jar \taxii\taxii-log-adapter
+
+Copy the config directory to the home directory.
+
+    xcopy config \taxii\taxii-log-adapter
+
+Edit \taxii\taxii-log-adapter\config\application.yml
+
+    taxiiService:
+        pollEndpoint: https://taxii.cloudsec.sco.cisco.com/skym-taxii-ws/PollService/
+        username: <username>
+        password: <password>
+        feeds:
+            - <the collection name you have received with the credentials>
+            - <additional collection name if applicable>
+        statusFile: taxii-status.xml
+
+    schedule:
+        cron: "0 0 * * * *"
+
+    transform:
+        stylesheet: config/stix2json.xsl
+
+    logging:
+        config: config/logback.xml
+
+Copy the shell script.
+
+    copy adapter.cmd \taxii\taxii-log-adapter
+
+Test application.
+
+    \taxii\taxii-log-adapter\adapter.cmd now
+
+Look into \taxii\taxii-log-adapter\log\std.out to see the application output and log messages.
+
+Start application.
+
+    \taxii\taxii-log-adapter\adapter.cmd start
+
+Stop application (in another terminal).
+
+    \taxii\taxii-log-adapter\adapter.cmd stop
