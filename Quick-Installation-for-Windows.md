@@ -25,7 +25,7 @@ Apache Maven 3.2.1 (or higher) is required to do so.
 The application file name is taxii-log-adapter.jar
 Copy it to the home directory.
 
-    cp taxii-log-adapter.jar \taxii\taxii-log-adapter
+    copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
 Copy the config directory to the home directory.
 
