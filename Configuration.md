@@ -27,7 +27,8 @@ it contains the following parameters.
       authenticationType Proxy authentication type (none, basic, ntlm)
       username           Proxy username
       password           Proxy password
-      workstation        Workstation name  
+      domain             Domain (ntlm only)
+      workstation        Workstation name (ntlm only)  
 
 ### XSL Stylesheet File
 
@@ -122,6 +123,7 @@ Taxii-log-adapter can be configured to use a HTTP proxy when communicating with 
 
 * ntlm - NTLM authentication protocol
      * url - proxy URL
-     * username - DOMAIN\username
+     * username - username
      * password - password
+     * domain - domain
      * workstation - workstation name (optional)
