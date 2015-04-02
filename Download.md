@@ -1,0 +1,1 @@
+Please see the [Releases](https://github.com/CiscoCTA/taxii-log-adapter/releases)
