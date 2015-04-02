@@ -113,15 +113,15 @@ You will probably want to store the application log to a separate file.
 Taxii-log-adapter can be configured to use a HTTP proxy when communicating with TAXII servers. Currently the following three authentication types are supported, each requires a different set of configuration parameters:
 
 * none - no authentication 
-     * url - proxy url
+     * url - proxy URL
 
 * basic - basic http authentication
-     * url - proxy url
+     * url - proxy URL
      * username - username
      * password - password
 
 * ntlm - NTLM authentication protocol
-     * url - proxy url
+     * url - proxy URL
      * username - DOMAIN\username
      * password - password
      * workstation - workstation name (optional)
