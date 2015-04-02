@@ -6,21 +6,28 @@ This page describes all configuration parameters.
 The main configuration file is config/application.yml,
 it contains the following parameters.
 
-    taxiiService       Connection parameters
-      pollEndpoint     URL of the polling service
-      username         Account username
-      password         Account secret password
-      feeds            List of TAXII feed names
-      statusFile       File to persist state of reading the feeds
+    taxiiService         Connection parameters
+      pollEndpoint       URL of the polling service
+      username           Account username
+      password           Account secret password
+      feeds              List of TAXII feed names
+      statusFile         File to persist state of reading the feeds
 
-    schedule           Scheduling parameters
-      cron             Cron expression triggering the poll requests.
+    schedule             Scheduling parameters
+      cron               Cron expression triggering the poll requests.
 
-    transform          XML transformation parameters
-      stylesheet       XSL stylesheet file
+    transform            XML transformation parameters
+      stylesheet         XSL stylesheet file
 
-    logging            Logging parameters
-      config           Logback configuration file
+    logging              Logging parameters
+      config             Logback configuration file
+
+    proxy                Proxy configuration
+      url                Proxy URL
+      authenticationType Proxy authentication type (none, basic, ntlm)
+      username           Proxy username
+      password           Proxy password
+      workstation        Workstation name  
 
 ### XSL Stylesheet File
 
@@ -100,3 +107,21 @@ You will probably want to store the application log to a separate file.
     <root level="trace">
         <appender-ref ref="LOG_FILE"/>
     </root>
+
+#### HTTP Proxy
+
+Taxii-log-adapter can be configured to use a HTTP proxy when communicating with TAXII servers. Currently the following three authentication types are supported, each requires a different set of configuration parameters:
+
+* none - no authentication 
+     * url - proxy url
+
+* basic - basic http authentication
+     * url - proxy url
+     * username - username
+     * password - password
+
+* ntlm - NTLM authentication protocol
+     * url - proxy url
+     * username - DOMAIN\username
+     * password - password
+     * workstation - workstation name (optional)
