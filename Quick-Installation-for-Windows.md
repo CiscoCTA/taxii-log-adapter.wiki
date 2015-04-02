@@ -28,6 +28,7 @@ Copy it to the home directory.
     copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
 Copy the config directory to the home directory.
+(The config directory is in the application sources.)
 
     xcopy config \taxii\taxii-log-adapter
 
