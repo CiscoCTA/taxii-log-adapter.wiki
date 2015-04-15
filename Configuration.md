@@ -11,6 +11,7 @@ it contains the following parameters.
       username           Account username
       password           Account secret password
       feeds              List of TAXII feed names
+      feedNamesFile      Externalized list of TAXII feed names
       statusFile         File to persist state of reading the feeds
 
     schedule             Scheduling parameters
@@ -29,6 +30,25 @@ it contains the following parameters.
       password           Proxy password
       domain             Domain (ntlm only)
       workstation        Workstation name (ntlm only)  
+
+#### TAXII Feed
+
+Typically you want to consume a single TAXII feed, such configuration looks like.
+
+    feeds:
+        - collection_name
+
+Adding more feeds is simple.
+
+    feeds:
+        - collection_name
+        - another_collection_name
+        - yet_another_collection_name
+
+It is also possible to externalize the list of the feeds into a separate text file.
+The file must contain one TAXII feed name per line with no extra spaces and EOLs.
+
+    feedNamesFile: config/feed-names.txt
 
 ### XSL Stylesheet File
 
