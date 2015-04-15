@@ -33,7 +33,7 @@ it contains the following parameters.
 
 #### TAXII Feed
 
-Typically you want to consume a single TAXII feed, such configuration looks like.
+Typically you want to consume a single TAXII feed.
 
     feeds:
         - collection_name
