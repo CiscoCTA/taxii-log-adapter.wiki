@@ -14,21 +14,19 @@ Create a new home and log directories for the application, e.g.
 
     mkdir /data/taxii-log-adapter
     mkdir /data/taxii-log-adapter/log
-
-The whole application is a single jar file, you can build it from the sources.
-Apache Maven 3.2.1 (or higher) is required to do so.
-
-    mvn clean verify
     
 The application file name is taxii-log-adapter.jar
 Copy it to the home directory.
 
     cp taxii-log-adapter.jar /data/taxii-log-adapter/
 
-Copy the config directory to the home directory.
-(The config directory is in the application sources.)
+Download the [latest sources](https://github.com/CiscoCTA/taxii-log-adapter/archive/master.zip) and unzip.
 
-    cp -r config /data/taxii-log-adapter/
+    unzip taxii-log-adapter-master.zip
+
+Copy the config directory from sources to the home directory.
+
+    cp -r taxii-log-adapter-master/config /data/taxii-log-adapter/
 
 Edit /data/taxii-log-adapter/config/application.yml
 
