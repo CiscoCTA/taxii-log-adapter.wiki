@@ -17,11 +17,6 @@ Create a new home and log directories for the application
     C:
     mkdir \taxii\taxii-log-adapter\log
 
-The whole application is a single jar file, you can build it from the sources.
-Apache Maven 3.2.1 (or higher) is required to do so.
-
-    mvn clean verify
-
 The application file name is taxii-log-adapter.jar
 Copy it to the home directory.
 
