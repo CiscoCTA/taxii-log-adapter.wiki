@@ -27,10 +27,13 @@ Copy it to the home directory.
 
     copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
-Copy the config directory to the home directory.
-(The config directory is in the application sources.)
+Download the [latest sources](https://github.com/CiscoCTA/taxii-log-adapter/archive/master.zip) and unzip.
 
-    xcopy config \taxii\taxii-log-adapter
+    unzip taxii-log-adapter-master.zip
+
+Copy the config directory from sources to the home directory.
+
+    xcopy taxii-log-adapter-master\config \taxii\taxii-log-adapter
 
 Edit \taxii\taxii-log-adapter\config\application.yml
 
