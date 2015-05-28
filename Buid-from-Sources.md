@@ -1,5 +1,5 @@
-The whole application is a single jar file, you can build it from the sources.
-Apache Maven 3.2.1 (or higher) is required to do so.
+We recommend to download the latest binary release instead of building the application from sources.
+To build the application JDK 7+ and Apache Maven 3.2.1+ is required.
 
 Checkout the sources to your directory and run maven in that directory.
 
