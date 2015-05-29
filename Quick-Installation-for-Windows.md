@@ -17,8 +17,8 @@ Create a new home and log directories for the application
     C:
     mkdir \taxii\taxii-log-adapter\log
 
-The application file name is taxii-log-adapter.jar
-Copy it to the home directory.
+Download the latest application file [taxii-log-adapter.jar](https://github.com/CiscoCTA/taxii-log-adapter/releases)
+and copy it to the home directory.
 
     copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
