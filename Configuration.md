@@ -121,7 +121,7 @@ You will probably want to store the application log to a separate file.
           </timeBasedFileNamingAndTriggeringPolicy>
         </rollingPolicy>
         <encoder>
-            <pattern>%date{YYYY-MM-dd HH:mm:ss} %-5level [%logger{0}] %msg%n%ex</pattern>
+            <pattern>%date{YYYY-MM-dd HH:mm:ss} %-5level [%logger{0}] {%X} %msg%n%ex</pattern>
         </encoder>
     </appender>
 
