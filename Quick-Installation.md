@@ -48,6 +48,8 @@ Edit /data/taxii-log-adapter/config/application.yml
     logging:
         config: config/logback.xml
 
+_Don't forget to set statusFile to taxii-status.xml._
+
 Copy the shell script.
 
     cp adapter.sh /data/taxii-log-adapter/
