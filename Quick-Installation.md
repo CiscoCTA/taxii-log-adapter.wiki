@@ -48,7 +48,8 @@ Edit /data/taxii-log-adapter/config/application.yml
     logging:
         config: config/logback.xml
 
-_Don't forget to set statusFile to taxii-status.xml._
+* _Don't forget to set statusFile to taxii-status.xml._
+* _The .yml format does not support tabs, please use spaces instead._
 
 Copy the shell script.
 
