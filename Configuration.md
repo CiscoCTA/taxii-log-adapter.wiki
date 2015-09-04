@@ -50,6 +50,18 @@ The file must contain one TAXII feed name per line with no extra spaces and EOLs
 
     feedNamesFile: config/feed-names.txt
 
+#### Scheduling
+
+A cron-like expression is used to configure scheduling. The pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, weekday. Month and weekday names can be given as the first three letters of the English names. This expression also supports triggering on the second - as an extension to usual UN*X definition.
+
+E.g.: 
+
+    “0 0/20 * * * ?” 
+
+Will trigger polling every 20 minutes any hour, any day of the week.
+
+_Note: CTA TAXII Service only allows polling once in 10 minutes._
+
 ### XSL Stylesheet File
 
 This file configures how to transform the TAXII poll response (XML) to the target format.
