@@ -1,14 +1,14 @@
 You can start your integration by simply running this software as it is.
 This page describes how to install and run it.
 
-Oracle java JDK 1.7.0_51 (or higher) is required to run this application.
+Oracle java JDK 1.8.0_40 (or higher) is required to run this application.
 Verify the java installation, e.g.
 
     java -version
 
-    java version "1.7.0_51"
-    Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
-    Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
+    java version "1.8.0_40"
+    Java(TM) SE Runtime Environment (build 1.8.0_40-b26)
+    Java HotSpot(TM) 64-Bit Server VM (build 25.40-b25, mixed mode)
 
 Create a new home and log directories for the application, e.g.
 
