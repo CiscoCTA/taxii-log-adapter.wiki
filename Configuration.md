@@ -108,28 +108,7 @@ For full reference on the appenders, see <http://logback.qos.ch/manual/appenders
 
 #### Application Logging
 
-The application uses the same configuration file to configure also its own logging.
-After you install the application the console logging is pre-configured.
-You will probably want to store the application log to a separate file.
-    
-    <appender name="LOG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>log/taxii-log-adapter.log</file>
-        <append>true</append>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-          <fileNamePattern>log/taxii-log-adapter-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
-          <timeBasedFileNamingAndTriggeringPolicy
-                class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-            <maxFileSize>10MB</maxFileSize>
-          </timeBasedFileNamingAndTriggeringPolicy>
-        </rollingPolicy>
-        <encoder>
-            <pattern>%date{YYYY-MM-dd HH:mm:ss} %-5level [%logger{0}] [%X] %msg%n%ex</pattern>
-        </encoder>
-    </appender>
-
-    <root level="trace">
-        <appender-ref ref="LOG_FILE"/>
-    </root>
+The application uses the same logback configuration file to configure also its own logging.
 
 #### HTTP Proxy
 
