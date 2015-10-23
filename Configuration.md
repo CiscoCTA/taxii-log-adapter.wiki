@@ -84,7 +84,7 @@ The configuration file must specify the output logger.
         ... specify what to do with the transformed data here ...
     </logger>
     
-After you install the application the no output is configured.
+After you install the application no output storing is configured.
 
 You may want to store the transformed data on the local file system.
     
