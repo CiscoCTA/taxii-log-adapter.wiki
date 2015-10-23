@@ -84,17 +84,7 @@ The configuration file must specify the output logger.
         ... specify what to do with the transformed data here ...
     </logger>
     
-After you install the application the console output is pre-configured.
-
-    <appender name="SIMPLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>%msg%n</pattern>
-        </encoder>
-    </appender>
-
-    <logger name="output" level="info" additivity="false">
-        <appender-ref ref="SIMPLE"/>
-    </logger>
+After you install the application the no output is configured.
 
 You may want to store the transformed data on the local file system.
     
