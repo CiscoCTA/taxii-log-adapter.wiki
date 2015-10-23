@@ -13,7 +13,6 @@ Verify the java installation, e.g.
 Create a new home and log directories for the application, e.g.
 
     mkdir /data/taxii-log-adapter
-    mkdir /data/taxii-log-adapter/log
     
 Download the latest application file [taxii-log-adapter.jar](https://github.com/CiscoCTA/taxii-log-adapter/releases)
 and copy it to the home directory.
