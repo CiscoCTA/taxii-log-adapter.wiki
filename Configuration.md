@@ -45,6 +45,8 @@ Adding more feeds is simple.
         - another_collection_name
         - yet_another_collection_name
 
+_Note:_ the "-" symbol is required (by the yaml format) and has to be present together with the collection name.
+
 It is also possible to externalize the list of the feeds into a separate text file.
 The file must contain one TAXII feed name per line with no extra spaces and EOLs.
 
