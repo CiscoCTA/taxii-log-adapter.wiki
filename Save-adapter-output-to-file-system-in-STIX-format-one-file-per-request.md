@@ -1,3 +1,7 @@
+Create an output directory where the data should be downloaded.
+
+    mkdir /data/output
+
 Replace the output section in your logback.xml with:
 
     <appender name="SIFT" class="ch.qos.logback.classic.sift.SiftingAppender">
@@ -7,7 +11,7 @@ Replace the output section in your logback.xml with:
       </discriminator>
       <sift>
         <appender name="OUTPUT_FILE_${messageId}" class="ch.qos.logback.core.FileAppender">
-          <file>output/stix-${messageId}.xml</file>
+          <file>/data/output/stix-${messageId}.xml</file>
           <append>false</append>
           <encoder>
             <pattern>%msg%n</pattern>
