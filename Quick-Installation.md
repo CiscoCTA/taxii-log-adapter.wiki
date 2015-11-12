@@ -49,6 +49,7 @@ Edit /data/taxii-log-adapter/config/application.yml
 
 * _Don't forget to set statusFile to taxii-status.xml._
 * _The .yml format does not support tabs, please use spaces instead._
+* _The "-" symbol is required (by the yaml format) and has to be present together with the collection name._
 
 Copy the shell script.
 
