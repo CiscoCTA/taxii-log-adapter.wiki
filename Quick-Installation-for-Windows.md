@@ -50,6 +50,8 @@ Edit \taxii\taxii-log-adapter\config\application.yml
     logging:
         config: config/logback.xml
 
+_Note:_ the "-" symbol is required (by the yaml format) and has to be present together with the collection name.
+
 Copy the shell script.
 
     copy adapter.cmd \taxii\taxii-log-adapter
