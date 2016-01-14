@@ -1,7 +1,7 @@
 You can start your integration by simply running this software as it is.
 This page describes how to install and run it.
 
-Oracle java JDK 1.8.0_40 (or higher) is required to run this application.
+Oracle java JRE 1.8.0_40 (or higher) is required to run this application.
 Verify the java installation, e.g.
 
     java -version
