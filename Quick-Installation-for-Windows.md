@@ -50,7 +50,8 @@ Edit \taxii\taxii-log-adapter\config\application.yml
     logging:
         config: config/logback.xml
 
-_Note:_ the "-" symbol is required (by the yaml format) and has to be present together with the collection name.
+* The "-" symbol is required (by the yaml format) and has to be present together with the collection name.
+* _Please make sure logback.xml contains correct logging/output configuration. For more information on configuring logback see: Logback Configuration File section of [Configuration] (https://github.com/CiscoCTA/taxii-log-adapter/wiki/Configuration) wiki page_
 
 Copy the shell script.
 
