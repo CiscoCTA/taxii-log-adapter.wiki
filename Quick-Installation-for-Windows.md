@@ -1,7 +1,7 @@
 You can start your integration with the CTA TAXII service by simply running this software as it is.
 This page describes how to install and run it.
 
-Oracle java JDK 1.7.0_51 (or higher) is required to run this application.
+Oracle java JRE 1.7.0_51 (or higher) is required to run this application.
 Verify the java installation, e.g.
 
     java -version
