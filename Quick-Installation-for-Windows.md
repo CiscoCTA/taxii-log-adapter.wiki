@@ -28,7 +28,8 @@ Download the [latest sources](https://github.com/CiscoCTA/taxii-log-adapter/arch
 
 Copy the config directory from sources to the home directory.
 
-    xcopy taxii-log-adapter-master\config \taxii\taxii-log-adapter
+    xcopy taxii-log-adapter-master\config \taxii\taxii-log-adapter\config
+    (F = file, D = directory)? D
 
 Edit \taxii\taxii-log-adapter\config\application.yml
 
