@@ -1,3 +1,5 @@
+**Please note that not every TAXII LOG ADAPTER release is tested on Windows, the following instructions SHOULD work for all releases. TAXII LOG ADAPTER is primarily developed for Unix/Linux environments**
+
 You can start your integration with the CTA TAXII service by simply running this software as it is.
 This page describes how to install and run it.
 
