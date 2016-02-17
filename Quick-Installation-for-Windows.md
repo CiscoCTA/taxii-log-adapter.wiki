@@ -74,7 +74,7 @@ Stop application (in another terminal).
     \taxii\taxii-log-adapter\adapter.cmd stop
 
 Alternatively you can register the application as a Windows service to start it automatically.
-You can use http://nssm.cc to do so, see [usage] (http://nssm.cc/usage).
+You can use http://nssm.cc, see [NSSM Usage] (http://nssm.cc/usage).
 
 Run the NSSM user interface.
 
