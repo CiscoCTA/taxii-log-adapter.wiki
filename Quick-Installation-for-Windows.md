@@ -72,3 +72,19 @@ Start application.
 Stop application (in another terminal).
 
     \taxii\taxii-log-adapter\adapter.cmd stop
+
+Alternatively you can register the application as a Windows service to start it automatically.
+You can use http://nssm.cc to do so, see [usage] (http://nssm.cc/usage).
+
+Run the NSSM user interface.
+
+   nssm install
+
+Enter the following fields into the Application tab.
+
+   Path:               C:\taxii\taxii-log-adapter\adapter.sh
+   Startup directory:  C:\taxii\taxii-log-adapter
+   Arguments:          start
+   Service name:       taxii-log-adapter
+
+Press the Install service button.
