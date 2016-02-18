@@ -73,13 +73,13 @@ Stop application.
 
 ### Run after reboot
 
-adapter.sh is capable work as service so if you want to run taxi adapter after restart you can copy the file to init.d (or similar directory) and register as service
+Adapter.sh is capable work as service so if you want to run taxi adapter after restart you can copy the file to init.d (or similar directory) and register as service.
 
-#### example for centos7:
+**Example for centos7**
 
     cp adapter.sh /etc/init.d/
 
-add third line to /etc/init.d/adapter.sh "# chkconfig: 35 95 12" so beginning of file looks like 
+Add third line to /etc/init.d/adapter.sh "# chkconfig: 35 95 12" so beginning of file looks like: 
 
     #!/bin/bash
     #
@@ -88,6 +88,6 @@ add third line to /etc/init.d/adapter.sh "# chkconfig: 35 95 12" so beginning of
     # Usage: adapter.sh <command>
 
 
-run 
+and then run: 
 
     chkconfig adapter.sh on
