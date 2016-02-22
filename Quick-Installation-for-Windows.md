@@ -14,10 +14,10 @@ Verify the java installation, e.g.
 
 Example is for installation to directory C:\taxii\taxii-log-adapter
 
-Create a new home and log directories for the application
+Create a new home directory for the application
 
     C:
-    mkdir \taxii\taxii-log-adapter\log
+    mkdir \taxii\taxii-log-adapter
 
 Download the latest application file [taxii-log-adapter.jar](https://github.com/CiscoCTA/taxii-log-adapter/releases)
 and copy it to the home directory.
