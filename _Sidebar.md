@@ -14,6 +14,6 @@
 
 #####Documentation
 [Configuration](Configuration)  
-[Build from sources](Buid-from-Sources)
+[Build from sources](Build-from-Sources)
 
 
