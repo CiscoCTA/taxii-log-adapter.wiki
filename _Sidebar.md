@@ -8,9 +8,9 @@
 [Upgrade](Upgrading-feed-versions)
 
 #####Integration   
-[ArcSight](Integration-with-ArcSight) - CEF   
-[Splunk](Integration-with-Splunk) - JSON  
-[File system](Save-adapter-output-to-file-system-in-STIX-format-one-file-per-request) - STIX  
+[ArcSight](Integration-with-ArcSight) - `CEF`  
+[Splunk](Integration-with-Splunk)   
+[File system](Save-adapter-output-to-file-system-in-STIX-format-one-file-per-request) - `STIX`  
 
 #####Documentation
 [Configuration](Configuration)  
