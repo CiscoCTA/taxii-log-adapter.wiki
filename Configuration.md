@@ -54,7 +54,7 @@ The file must contain one TAXII feed name per line with no extra spaces and EOLs
 
 #### Scheduling
 
-A cron-like expression is used to configure scheduling. The pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, weekday. Month and weekday names can be given as the first three letters of the English names. This expression also supports triggering on the second - as an extension to usual UN*X definition.
+A cron-like expression is used to configure scheduling. The pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, year. Month and weekday names can be given as the first three letters of the English names. This expression also supports triggering on the second - as an extension to usual UN*X definition.
 
 E.g.: 
 
