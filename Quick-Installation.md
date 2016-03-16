@@ -19,15 +19,14 @@ and copy it to the home directory.
 
     cp taxii-log-adapter.jar /data/taxii-log-adapter/
 
-Download the run script for [Unix/Linux](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.sh)
-,copy it to the home directory and set the X flag.
+Download the run script for [Unix/Linux](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.sh), place it to the home directory and set the X flag.
 
     cp adapter.sh /data/taxii-log-adapter/
-    chmod chmod +x /data/taxii-log-adapter/adapter.sh
+    chmod +x /data/taxii-log-adapter/adapter.sh
 
-Copy the config directory from sources to the home directory.
+Run adapter and if config files templates apeear in config directory
 
-    cp -r taxii-log-adapter-master/config /data/taxii-log-adapter/
+    /data/taxii-log-adapter/adapter.sh
 
 Edit /data/taxii-log-adapter/config/application.yml
 
@@ -38,8 +37,7 @@ Edit /data/taxii-log-adapter/config/application.yml
         feeds:
             - <the collection name you have received with the credentials>
             - <additional collection name if applicable>
-        statusFile: taxii-status.xml
-    
+
     schedule:
         cron: "0 0 * * * *"
     
@@ -49,17 +47,20 @@ Edit /data/taxii-log-adapter/config/application.yml
     logging:
         config: config/logback.xml
 
-* _Don't forget to set statusFile to taxii-status.xml._
 * _The .yml format does not support tabs, please use spaces instead._
 * _The "-" symbol is required (by the yaml format) and has to be present together with the collection name._
 * _Please make sure logback.xml contains correct logging/output configuration. For more information on configuring logback see: Logback Configuration File section of [Configuration] (https://github.com/CiscoCTA/taxii-log-adapter/wiki/Configuration) wiki page_
 
-Copy the shell script.
-
-    cp adapter.sh /data/taxii-log-adapter/
-    chmod +x /data/taxii-log-adapter/adapter.sh
+Edit /data/taxii-log-adapter/config/logback.xml and uncomment/fix lines corresponding with your SIEM
 
 Test application.
+
+    /data/taxii-log-adapter/adapter.sh smoketest
+
+check output and fix potential errors
+if no error appears check your SIEM for test message (search for smoke, smoke.test or smoke.bin)
+
+Test application with real data.
 
     /data/taxii-log-adapter/adapter.sh now
 
