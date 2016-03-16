@@ -3,31 +3,26 @@ to Splunk.
 
 ### Splunk Configuration
 
-Create a new sourcetype in your Splunk.
-
-    [taxii_json]
-    INDEXED_EXTRACTIONS = json
-    KV_MODE = json
-    TIME_PREFIX=\"timestamp\"\:
-    TIME_FORMAT = %s%3N
-    NO_BINARY_CHECK = 1
-    SHOULD_LINEMERGE = false
-    pulldown_type = 1
-    
-See <http://docs.splunk.com/Documentation/Splunk/latest/Data/Createsourcetypes> for more details.
-    
 Setup a new TCP or UDP data input.
+Follow the instructions on <http://docs.splunk.com/Documentation/Splunk/latest/Data/Monitornetworkports>.
+Set the following parameters to use TCP:
     
     [tcp://9999]
-    sourcetype = taxii_json
+    sourcetype = syslog
+
+Alternative for UDP:
 
     [udp://8899]
-    sourcetype = taxii_json
+    sourcetype = syslog
     no_appending_timestamp = true
 
-See <http://docs.splunk.com/Documentation/Splunk/latest/Data/Monitornetworkports> for more details.
 
 ### TAXII Client Configuration
+
+Modify the transform section in your application.yml file.
+
+    transform:
+      stylesheet: config/stix2splunk.xsl
 
 Add the following TCP or UDP appender to your logback.xml file.
 
