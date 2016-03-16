@@ -19,9 +19,11 @@ and copy it to the home directory.
 
     cp taxii-log-adapter.jar /data/taxii-log-adapter/
 
-Download the [latest sources](https://github.com/CiscoCTA/taxii-log-adapter/archive/master.zip) and unzip.
+Download the run script for [Unix/Linux](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.sh)
+,copy it to the home directory and set the X flag.
 
-    unzip taxii-log-adapter-master.zip
+    cp adapter.sh /data/taxii-log-adapter/
+    chmod chmod +x /data/taxii-log-adapter/adapter.sh
 
 Copy the config directory from sources to the home directory.
 
