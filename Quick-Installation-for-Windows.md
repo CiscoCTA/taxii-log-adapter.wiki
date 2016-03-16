@@ -1,6 +1,8 @@
 **Please note that not every TAXII LOG ADAPTER release is tested on Windows, the following instructions SHOULD work for all releases. TAXII LOG ADAPTER is primarily developed for Unix/Linux environments.**
 
-You can start your integration with the CTA TAXII service by simply running this software as it is.
+### Prerequisites
+
+You can start your integration by simply running this software as it is.
 This page describes how to install and run it.
 
 Oracle java JRE 1.8.0_40 (or higher) is required to run this application.
@@ -9,12 +11,12 @@ Verify the java installation, e.g.
     java -version
 
     java version "1.8.0_40"
-    Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
-    Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
+    Java(TM) SE Runtime Environment (build 1.8.0_40-b26)
+    Java HotSpot(TM) 64-Bit Server VM (build 25.40-b25, mixed mode)
 
-Example is for installation to directory C:\taxii\taxii-log-adapter
+### Download
 
-Create a new home directory for the application
+Create a new home directory for the application, e.g.
 
     C:
     mkdir \taxii\taxii-log-adapter
@@ -24,48 +26,42 @@ and copy it to the home directory.
 
     copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
-Download the [latest sources](https://github.com/CiscoCTA/taxii-log-adapter/archive/master.zip) and unzip.
-
-    unzip taxii-log-adapter-master.zip
-
-Copy the config directory from sources to the home directory.
-
-    xcopy taxii-log-adapter-master\config \taxii\taxii-log-adapter\config
-
-Edit \taxii\taxii-log-adapter\config\application.yml
-
-    taxiiService:
-        pollEndpoint: https://taxii.cloudsec.sco.cisco.com/skym-taxii-ws/PollService/
-        username: <username>
-        password: <password>
-        feeds:
-            - <the collection name you have received with the credentials>
-            - <additional collection name if applicable>
-        statusFile: taxii-status.xml
-
-    schedule:
-        cron: "0 0 * * * *"
-
-    transform:
-        stylesheet: config/stix2json.xsl
-
-    logging:
-        config: config/logback.xml
-
-* The "-" symbol is required (by the yaml format) and has to be present together with the collection name.
-* _Please make sure logback.xml contains correct logging/output configuration. For more information on configuring logback see: Logback Configuration File section of [Configuration] (https://github.com/CiscoCTA/taxii-log-adapter/wiki/Configuration) wiki page_
-
-Copy the shell script.
+Download the run script for [Windows](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.cmd), place it to the home directory.
 
     copy adapter.cmd \taxii\taxii-log-adapter
 
-Test application.
+Make sure that the HOME_DIR variable is set correctly in the adapter.cmd.
+
+
+### Configuration
+
+Run the script, it creates a new config directory with configuration file templates.
+
+    /data/taxii-log-adapter/adapter.cmd
+
+Edit \taxii\taxii-log-adapter\config\application.yml, follow the instructions in the file.
+
+Edit \taxii\taxii-log-adapter\config\logback.xml and uncomment/complete lines corresponding to your SIEM.
+
+
+### Run smoke test
+
+    \taxii\taxii-log-adapter\adapter.cmd smoketest
+
+Check the messages on the console and fix potential errors.
+If there are no error messages on the console, check your SIEM for test event (search for 'smoke', 'smoke.test' or 'smoke.bin').
+
+
+### Get data from TAXII just once
 
     \taxii\taxii-log-adapter\adapter.cmd now
 
 Look into \taxii\taxii-log-adapter\log\std.out to see the application output and log messages.
 
-Start application.
+
+### Get data from TAXII periodically
+
+Start application, the application will keep running and polling the TAXII service.
 
     \taxii\taxii-log-adapter\adapter.cmd start
 
@@ -73,7 +69,10 @@ Stop application (in another terminal).
 
     \taxii\taxii-log-adapter\adapter.cmd stop
 
-Alternatively you can register the application as a Windows service to start it automatically.
+
+### Setup periodical polling as a service
+
+You can register the application as a Windows service to start it automatically.
 You can use http://nssm.cc, see [NSSM Usage] (http://nssm.cc/usage).
 
 Run the NSSM user interface.

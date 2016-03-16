@@ -14,7 +14,7 @@ Verify the java installation, e.g.
 
 ### Download
 
-Create a new home and log directories for the application, e.g.
+Create a new home directory for the application, e.g.
 
     mkdir /data/taxii-log-adapter
     
@@ -27,6 +27,8 @@ Download the run script for [Unix/Linux](https://raw.githubusercontent.com/Cisco
 
     cp adapter.sh /data/taxii-log-adapter/
     chmod +x /data/taxii-log-adapter/adapter.sh
+
+Make sure that the HOME_DIR variable is set correctly in the adapter.sh.
 
 ### Configuration
 
