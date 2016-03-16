@@ -12,7 +12,7 @@ it contains the following parameters.
       password           Account secret password
       feeds              List of TAXII feed names
       feedNamesFile      Externalized list of TAXII feed names
-      statusFile         File to persist state of reading the feeds
+      statusFile         File to persist state of reading the feeds (optional)
 
     schedule             Scheduling parameters
       cron               Cron expression triggering the poll requests.
@@ -49,6 +49,7 @@ _Note:_ the "-" symbol is required (by the yaml format) and has to be present to
 
 It is also possible to externalize the list of the feeds into a separate text file.
 The file must contain one TAXII feed name per line with no extra spaces and EOLs.
+Tabs are not allowed in the YML file.
 
     feedNamesFile: config/feed-names.txt
 
@@ -87,30 +88,13 @@ The configuration file must specify the output logger.
     </logger>
     
 After you install the application no output storing is configured.
-
-You may want to store the transformed data on the local file system.
-    
-    <appender name="OUTPUT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>output/output.json</file>
-        <append>true</append>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-          <fileNamePattern>output/output.%d{yyyy-MM-dd_HH}.json</fileNamePattern>
-          <maxHistory>100</maxHistory>
-        </rollingPolicy>
-        <encoder>
-            <pattern>%msg%n</pattern>
-        </encoder>
-    </appender>
-
-    <logger name="output" level="info" additivity="false">
-        <appender-ref ref="OUTPUT_FILE"/>
-    </logger>
+You must choose one of the prepared blocks inside logback.xml, uncomment and complete.
 
 For full reference on the appenders, see <http://logback.qos.ch/manual/appenders.html>.
 
 #### Application Logging
 
-The application uses the same logback configuration file to configure also its own logging.
+The application uses the same logback.xml configuration file to configure also its own logging.
 
 #### HTTP Proxy
 
