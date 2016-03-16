@@ -1,3 +1,5 @@
+### Prerequisites
+
 You can start your integration by simply running this software as it is.
 This page describes how to install and run it.
 
@@ -9,6 +11,8 @@ Verify the java installation, e.g.
     java version "1.8.0_40"
     Java(TM) SE Runtime Environment (build 1.8.0_40-b26)
     Java HotSpot(TM) 64-Bit Server VM (build 25.40-b25, mixed mode)
+
+### Download
 
 Create a new home and log directories for the application, e.g.
 
@@ -24,47 +28,30 @@ Download the run script for [Unix/Linux](https://raw.githubusercontent.com/Cisco
     cp adapter.sh /data/taxii-log-adapter/
     chmod +x /data/taxii-log-adapter/adapter.sh
 
-Run adapter and if config files templates apeear in config directory
+### Configuration
+
+Run the script, it creates a new config directory with configuration file templates.
 
     /data/taxii-log-adapter/adapter.sh
 
-Edit /data/taxii-log-adapter/config/application.yml
+Edit /data/taxii-log-adapter/config/application.yml, follow the instructions in the file.
 
-    taxiiService:
-        pollEndpoint: https://taxii.cloudsec.sco.cisco.com/skym-taxii-ws/PollService/
-        username: <username>
-        password: <password>
-        feeds:
-            - <the collection name you have received with the credentials>
-            - <additional collection name if applicable>
+Edit /data/taxii-log-adapter/config/logback.xml and uncomment/complete lines corresponding to your SIEM.
 
-    schedule:
-        cron: "0 0 * * * *"
-    
-    transform:
-        stylesheet: config/stix2json.xsl
-    
-    logging:
-        config: config/logback.xml
-
-* _The .yml format does not support tabs, please use spaces instead._
-* _The "-" symbol is required (by the yaml format) and has to be present together with the collection name._
-* _Please make sure logback.xml contains correct logging/output configuration. For more information on configuring logback see: Logback Configuration File section of [Configuration] (https://github.com/CiscoCTA/taxii-log-adapter/wiki/Configuration) wiki page_
-
-Edit /data/taxii-log-adapter/config/logback.xml and uncomment/fix lines corresponding with your SIEM
-
-Test application.
+### Run smoke test
 
     /data/taxii-log-adapter/adapter.sh smoketest
 
-check output and fix potential errors
-if no error appears check your SIEM for test message (search for smoke, smoke.test or smoke.bin)
+Check the messages on the console and fix potential errors.
+If there are no error messages on the console, check your SIEM for test event (search for 'smoke', 'smoke.test' or 'smoke.bin').
 
-Test application with real data.
+### Get data from TAXII just once
 
     /data/taxii-log-adapter/adapter.sh now
 
 Look into /data/taxii-log-adapter/log/std.out to see the application output and log messages.
+
+### Get data from TAXII periodically
 
 Start application, the application will keep running and polling the TAXII service.
 
@@ -74,15 +61,15 @@ Stop application.
 
     /data/taxii-log-adapter/adapter.sh stop
 
-### Run after reboot
+### Setup periodical polling as a service
 
-Adapter.sh is capable work as service so if you want to run taxi adapter after restart you can copy the file to init.d (or similar directory) and register as service.
+Adapter.sh is capable to work as a service so if you want to run taxi adapter after restart you can copy the file to init.d (or similar directory) and register as a service.
 
 **Example for centos7**
 
     cp adapter.sh /etc/init.d/
 
-Add third line to /etc/init.d/adapter.sh "# chkconfig: 35 95 12" so beginning of file looks like: 
+Add "# chkconfig: 35 95 12" to /etc/init.d/adapter.sh on the 3rd line so the file begins with: 
 
     #!/bin/bash
     #
