@@ -21,16 +21,16 @@ Create a new home directory for the application, e.g.
     C:
     mkdir \taxii\taxii-log-adapter
 
-Download the latest application file [taxii-log-adapter.jar](https://github.com/CiscoCTA/taxii-log-adapter/releases)
-and copy it to the home directory.
+Download the latest application file taxii-log-adapter.jar from [releases directory](https://github.com/CiscoCTA/taxii-log-adapter/releases)
+and copy it to the application directory.
 
     copy taxii-log-adapter.jar \taxii\taxii-log-adapter
 
-Download the run script for [Windows](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.cmd), place it to the home directory.
+Download the run script for Windows [adapter.cmd](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.cmd), place it to the application directory.
 
     copy adapter.cmd \taxii\taxii-log-adapter
 
-Make sure that the HOME_DIR variable is set correctly in the adapter.cmd.
+Make sure that the HOME_DIR variable is set correctly in the adapter.cmd, default is C:\taxii\taxii-log-adapter
 
 
 ### Configuration

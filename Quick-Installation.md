@@ -14,21 +14,21 @@ Verify the java installation, e.g.
 
 ### Download
 
-Create a new home directory for the application, e.g.
+Create a new application directory for the application, e.g.
 
     mkdir /data/taxii-log-adapter
     
-Download the latest application file [taxii-log-adapter.jar](https://github.com/CiscoCTA/taxii-log-adapter/releases)
-and copy it to the home directory.
+Download the latest application file taxii-log-adapter.jar from [releases directory](https://github.com/CiscoCTA/taxii-log-adapter/releases)
+and copy it to the application directory.
 
     cp taxii-log-adapter.jar /data/taxii-log-adapter/
 
-Download the run script for [Unix/Linux](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.sh), place it to the home directory and set the X flag.
+Download the run script for Unix/Linux [adapter.sh](https://raw.githubusercontent.com/CiscoCTA/taxii-log-adapter/master/adapter.sh), place it to the application directory and set the X flag.
 
     cp adapter.sh /data/taxii-log-adapter/
     chmod +x /data/taxii-log-adapter/adapter.sh
 
-Make sure that the HOME_DIR variable is set correctly in the adapter.sh.
+Make sure that the HOME_DIR variable is set correctly in the adapter.sh, default is /data/taxii-log-adapter.
 
 ### Configuration
 
