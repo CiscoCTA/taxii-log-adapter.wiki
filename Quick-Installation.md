@@ -53,7 +53,7 @@ If there are no error messages on the console, check your SIEM for test event (s
 
 Look into /data/taxii-log-adapter/log/std.out to see the application output and log messages.
 
-### Get data from TAXII periodically
+### Get data from TAXII Service periodically
 
 Start application, the application will keep running and polling the TAXII service.
 
