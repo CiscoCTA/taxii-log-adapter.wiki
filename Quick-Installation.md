@@ -47,7 +47,7 @@ Edit /data/taxii-log-adapter/config/logback.xml and uncomment/complete lines cor
 Check the messages on the console and fix potential errors.
 If there are no error messages on the console, check your SIEM for test event (search for 'smoke', 'smoke.test' or 'smoke.bin').
 
-### Get data from TAXII just once
+### Get data from TAXII Service just once
 
     /data/taxii-log-adapter/adapter.sh now
 
