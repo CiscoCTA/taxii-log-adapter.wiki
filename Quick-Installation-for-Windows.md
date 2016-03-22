@@ -37,7 +37,7 @@ Make sure that the HOME_DIR variable is set correctly in the adapter.cmd, defaul
 
 Run the script, it creates a new config directory with configuration file templates.
 
-    /data/taxii-log-adapter/adapter.cmd
+    \taxii\taxii-log-adapter\adapter.cmd
 
 Edit \taxii\taxii-log-adapter\config\application.yml, follow the instructions in the file.
 
