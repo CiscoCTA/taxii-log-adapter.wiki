@@ -22,7 +22,7 @@ Alternative for UDP:
 Modify the transform section in your application.yml file.
 
     transform:
-      stylesheet: config/stix2splunk.xsl
+      stylesheet: config/stix2json.xsl
 
 Add the following TCP or UDP appender to your logback.xml file.
 
