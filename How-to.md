@@ -6,15 +6,15 @@ Edit your XSL Stylesheet File
 
 1. add the following function
 
-       <xsl:function name="f:is-demo-incident">
+        <xsl:function name="f:is-demo-incident">
         <xsl:param name="incident"/>
         <xsl:variable name="role" select="$incident/inc:Information_Source/sc:Role"/>
         <xsl:sequence select="$role='Demo'"/>
-       </xsl:function>
+        </xsl:function>
 
 2. add the following if test to the existing Incident template
 
-       <xsl:template match="s:Incident">
+        <xsl:template match="s:Incident">
         <xsl:param name="customer"/>
 
         <xsl:if test="fn:not(f:is-demo-incident(.))">
@@ -25,4 +25,4 @@ Edit your XSL Stylesheet File
 
         </xsl:if>
 
-       </xsl:template>
+        </xsl:template>
