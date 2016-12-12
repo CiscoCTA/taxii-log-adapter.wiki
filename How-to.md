@@ -1,4 +1,4 @@
-Ths page describes advanced configuration cases.
+This page describes advanced configuration cases.
 
 #### I am using TAXII Log Adapter together with Advanced Malware Protection for Endpoints (http://www.cisco.com/c/en/us/products/security/fireamp-endpoints) and Cognitive Threat Analytics (https://cognitive.cisco.com/). I have enabled DEMO events/incidents and I want to filter these out from the output provided by the CTA TAXII service.
 
