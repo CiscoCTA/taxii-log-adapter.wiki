@@ -7,9 +7,9 @@ Edit your XSL Stylesheet File
 1. add the following function
 
         <xsl:function name="f:is-demo-incident">
-        <xsl:param name="incident"/>
-        <xsl:variable name="role" select="$incident/inc:Information_Source/sc:Role"/>
-        <xsl:sequence select="$role='Demo'"/>
+         <xsl:param name="incident"/>
+         <xsl:variable name="role" select="$incident/inc:Information_Source/sc:Role"/>
+         <xsl:sequence select="$role='Demo'"/>
         </xsl:function>
 
 2. add the following if test to the existing Incident template
