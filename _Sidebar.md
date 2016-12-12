@@ -15,5 +15,5 @@
 #####Documentation
 [Configuration](Configuration)  
 [Build from sources](Build-from-Sources)
-[How to](How-to)
 
+[How to](How-to)
