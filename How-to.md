@@ -12,7 +12,7 @@ Edit your XSL Stylesheet File
             <xsl:sequence select="$role='Demo'"/>
         </xsl:function>
 
-2. add the following if test to the existing Incident template
+2. add the following if-test to the existing Incident template
 
         <xsl:template match="s:Incident">
             <xsl:param name="customer"/>
