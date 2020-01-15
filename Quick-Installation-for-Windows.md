@@ -73,7 +73,7 @@ Stop application (in another terminal).
 ### Setup periodical polling as a service
 
 You can register the application as a Windows service to start it automatically.
-You can use http://nssm.cc, see [NSSM Usage] (http://nssm.cc/usage).
+You can use [NSSM](http://nssm.cc/usage).
 
 Run the NSSM user interface.
 
