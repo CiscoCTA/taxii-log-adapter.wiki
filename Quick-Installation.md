@@ -28,7 +28,7 @@ Download the run script for Unix/Linux [adapter.sh](https://raw.githubuserconten
     cp adapter.sh /data/taxii-log-adapter/
     chmod +x /data/taxii-log-adapter/adapter.sh
 
-Make sure that the HOME_DIR variable is set correctly in the adapter.sh, default is /data/taxii-log-adapter.
+Make sure that the `HOME_DIR` variable is set correctly in the adapter.sh, default is /data/taxii-log-adapter.
 
 ### Configuration
 
