@@ -6,7 +6,7 @@ This page describes all configuration parameters.
 The main configuration file is config/application.yml,
 it contains the following parameters.
 
-    taxiiService         Connection parameters
+    taxii-service        Connection parameters
       pollEndpoint       URL of the polling service
       username           Account username
       password           Account secret password
